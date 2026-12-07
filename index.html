@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер-аналитик — 01.10.2026 – 01.12.2026</title>
+  
+  <style>/* Трекер-аналитик · фирменный стиль по логотипу ЭЛЕКТРОТРАНС */
+:root {
+  --brand: #00a651;          /* зелёный логотип */
+  --brand-dark: #0b3d2c;
+  --brand-soft: #e8f7ef;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --border: #e3e8ef;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------ Хедер ------------------------------ */
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-logo { height: 34px; width: auto; display: block; }
+.brand-app {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-dark);
+  white-space: nowrap;
+}
+.userbox { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.user-info { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.user-info strong { font-weight: 600; }
+.inline-form { display: inline; }
+
+/* ------------------------------ Контейнер ------------------------------ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  flex: 1;
+}
+
+/* ------------------------------ Кнопки ------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  background: #eef1f5;
+  color: var(--text);
+  transition: filter .15s, background .15s;
+  min-height: 40px;
+}
+.btn:hover { filter: brightness(0.96); }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
+.btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+.btn-block { width: 100%; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ------------------------------ Алерты ------------------------------ */
+.alert {
+  padding: 11px 16px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+}
+.alert-error { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
+.alert-warning { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.alert-success { background: #dcfce7; border-color: #bbf7d0; color: #166534; }
+.alert-info { background: #dbeafe; border-color: #bfdbfe; color: #1e40af; }
+
+/* ------------------------------ Пилюли ------------------------------ */
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-green { background: #dcfce7; color: #15803d; }
+.pill-amber { background: #fef3c7; color: #b45309; }
+.pill-red { background: #fee2e2; color: #b91c1c; }
+.pill-gray { background: #f3f4f6; color: #4b5563; }
+.pill-role { background: var(--brand-soft); color: var(--brand-dark); text-transform: uppercase; font-size: 11px; letter-spacing: .03em; }
+
+/* ------------------------------ Шапка отчёта ------------------------------ */
+.report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.report-head h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  align-items: center;
+}
+.badge {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.report-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+
+/* ------------------------------ KPI ------------------------------ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.kpi-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+.kpi-value { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.kpi-unit { font-size: 15px; font-weight: 600; color: var(--muted); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.kpi-ok { border-left: 4px solid var(--green); }
+.kpi-ok .kpi-value { color: var(--green); }
+.kpi-warn { border-left: 4px solid var(--amber); }
+.kpi-warn .kpi-value { color: var(--amber); }
+.kpi-bad { border-left: 4px solid var(--red); }
+.kpi-bad .kpi-value { color: var(--red); }
+
+/* ------------------------------ Сетки и карточки ------------------------------ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 0;
+}
+.card h2 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.chart-box { position: relative; height: 240px; }
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.leaders { font-size: 13px; font-weight: 400; color: var(--muted); }
+.leaders strong { color: var(--text); }
+
+/* ------------------------------ Таблицы ------------------------------ */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+.data-table thead th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 2px solid var(--border);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.data-table thead th[data-sort] { cursor: pointer; user-select: none; }
+.data-table thead th[data-sort]:hover { color: var(--brand); }
+.data-table tbody td { padding: 9px 10px; border-bottom: 1px solid #eef1f5; }
+.data-table tbody tr:hover { background: #f8fafc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.empty { text-align: center; color: var(--muted); padding: 22px 10px !important; }
+
+/* ------------------------------ Качество данных ------------------------------ */
+.quality {
+  margin-top: 18px;
+  padding: 13px 18px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+/* ------------------------------ Подвал ------------------------------ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 13px 24px;
+  color: var(--muted);
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------ Авторизация ------------------------------ */
+.auth-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 130px);
+  padding: 24px 0;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 10px 30px rgba(15, 60, 44, .08);
+}
+.auth-logo-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+.auth-logo { height: 44px; width: auto; }
+.auth-title { font-size: 19px; font-weight: 700; text-align: center; color: var(--brand-dark); }
+.auth-tagline { font-size: 13px; color: var(--muted); text-align: center; margin: 6px 0 20px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
+.field input {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  min-height: 44px;
+  background: #fbfcfe;
+}
+.field input:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); background: #fff; }
+.demo-box {
+  margin-top: 20px;
+  background: var(--brand-soft);
+  border: 1px dashed var(--brand);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.demo-title { font-size: 12px; font-weight: 700; color: var(--brand-dark); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+.demo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.demo-table td { padding: 4px 6px 4px 0; }
+.demo-table code { background: #fff; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+.auth-foot { margin-top: 16px; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* ------------------------------ Ошибки ------------------------------ */
+.error-wrap { display: flex; justify-content: center; padding: 60px 0; }
+.error-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 40px 48px;
+  text-align: center;
+}
+.error-code { font-size: 46px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+.error-card p { color: var(--muted); margin-bottom: 20px; }
+
+/* ------------------------------ Адаптивность (ТЗ п. 8) ------------------------------ */
+@media (max-width: 1199px) {
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .topbar { padding: 8px 14px; flex-wrap: wrap; }
+  .brand-app { font-size: 14px; }
+  .brand-logo { height: 28px; }
+  .user-info strong { display: none; }  /* на мобильном — только роль и выход */
+  .container { padding: 14px 14px 24px; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi { padding: 13px; }
+  .kpi-value { font-size: 22px; }
+  .grid-2 { grid-template-columns: 1fr; gap: 12px; }
+  .chart-box { height: 220px; }
+  .report-head h1 { font-size: 17px; }
+  .report-actions { align-items: stretch; width: 100%; }
+  .report-actions .btn-group { display: grid; grid-template-columns: 1fr 1fr; }
+  .report-actions .btn { min-height: 44px; }   /* тапы ≥ 44px */
+  .btn { min-height: 44px; }
+  .card { padding: 14px; }
+  .section-title { margin-top: 18px; }
+  .site-footer { padding: 12px 14px; }
+}
+
+@media (max-width: 400px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .report-actions .btn-group { grid-template-columns: 1fr; }
+}
+</style>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      
+      <img class="brand-logo" src="data:image/png;base64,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" alt="ЭЛЕКТРОТРАНС">
+      
+      <span class="brand-app">Трекер-аналитик</span>
+    </div>
+    
+  </header>
+
+  <main class="container">
+    
+      
+    
+    
+
+<section class="report-head">
+  <div class="report-head-main">
+    <h1>Отчёт по задачам</h1>
+    <div class="report-meta">
+      <span class="badge">OPS · PROJ</span>
+      <span>Период: 01.10.2026 – 01.12.2026</span>
+      <span>Сгенерировано: 06.12.2026 12:00</span>
+      <span>seed=42</span>
+    </div>
+  </div>
+  
+</section>
+
+
+<section class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-label">Всего задач</div>
+    <div class="kpi-value">559</div>
+    <div class="kpi-sub">в отчётном периоде</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Закрыто</div>
+    <div class="kpi-value">469</div>
+    <div class="kpi-sub">83.9% от всех</div>
+  </div>
+  
+  <div class="kpi kpi-warn">
+    <div class="kpi-label">SLA</div>
+    <div class="kpi-value">91.7%</div>
+    <div class="kpi-sub">цель 95%</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Нарушений SLA</div>
+    <div class="kpi-value">39</div>
+    <div class="kpi-sub">среди закрытых задач</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Ср. время решения</div>
+    <div class="kpi-value">30.7<span class="kpi-unit"> ч</span></div>
+    <div class="kpi-sub">по закрытым задачам</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Сотрудников</div>
+    <div class="kpi-value">12</div>
+    <div class="kpi-sub">с задачами в периоде</div>
+  </div>
+</section>
+
+
+<section class="grid-2">
+  <div class="card">
+    <h2>SLA % по неделям</h2>
+    <div class="chart-box"><canvas id="chart-sla-trend"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>SLA по приоритетам</h2>
+    <div class="chart-box"><canvas id="chart-sla-priority"></canvas></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Распределение задач по статусам</h2>
+    <div class="chart-box"><canvas id="chart-status"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Нагрузка сотрудников (в срок / просрочено)</h2>
+    <div class="chart-box"><canvas id="chart-load"></canvas></div>
+  </div>
+</section>
+
+
+<section class="section-title">
+  Эффективность сотрудников
+  
+  <span class="leaders">
+    Лучший: <strong>Васильева Вера Викторовна</strong> (100.0%)
+    · Худший: <strong>Павлов Павел Павлович</strong> (80.0%)
+  </span>
+  
+</section>
+<section class="card">
+  <div class="table-wrap">
+    <table id="tbl-employees" class="data-table">
+      <thead>
+        <tr>
+          <th data-sort="text">Сотрудник</th>
+          <th data-sort="text">Роль</th>
+          <th data-sort="num" class="num">Назначено</th>
+          <th data-sort="num" class="num">Закрыто</th>
+          <th data-sort="num" class="num">Просрочено</th>
+          <th data-sort="num" class="num">SLA %</th>
+          <th data-sort="num" class="num">Ср. время</th>
+          <th data-sort="num" class="num">Медиана</th>
+          <th data-sort="num" class="num">Очки</th>
+          <th data-sort="num" class="num">Нагруза</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Козлов Кирилл Кузьмич</strong></td>
+          <td>Backend</td>
+          <td class="num">85</td>
+          <td class="num">78</td>
+          <td class="num">7</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">91.0%</span>
+            
+          </td>
+          <td class="num">31.9</td>
+          <td class="num">28.2</td>
+          <td class="num">273</td>
+          <td class="num">15.4%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Иванов Иван Иванович</strong></td>
+          <td>Backend</td>
+          <td class="num">84</td>
+          <td class="num">69</td>
+          <td class="num">3</td>
+          <td class="num">
+            
+            <span class="pill pill-green">95.7%</span>
+            
+          </td>
+          <td class="num">33.4</td>
+          <td class="num">25.8</td>
+          <td class="num">245</td>
+          <td class="num">15.2%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Петров Пётр Петрович</strong></td>
+          <td>Frontend</td>
+          <td class="num">70</td>
+          <td class="num">57</td>
+          <td class="num">6</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">89.5%</span>
+            
+          </td>
+          <td class="num">31.9</td>
+          <td class="num">24.9</td>
+          <td class="num">175</td>
+          <td class="num">12.7%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Волков Владимир Владимирович</strong></td>
+          <td>PM</td>
+          <td class="num">53</td>
+          <td class="num">42</td>
+          <td class="num">3</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">92.9%</span>
+            
+          </td>
+          <td class="num">35.1</td>
+          <td class="num">27.1</td>
+          <td class="num">159</td>
+          <td class="num">9.6%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Фёдоров Фёдор Фёдорович</strong></td>
+          <td>Backend</td>
+          <td class="num">50</td>
+          <td class="num">41</td>
+          <td class="num">5</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">87.8%</span>
+            
+          </td>
+          <td class="num">30.9</td>
+          <td class="num">24.6</td>
+          <td class="num">152</td>
+          <td class="num">9.1%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Новикова Наталья Николаевна</strong></td>
+          <td>Frontend</td>
+          <td class="num">40</td>
+          <td class="num">35</td>
+          <td class="num">0</td>
+          <td class="num">
+            
+            <span class="pill pill-green">100.0%</span>
+            
+          </td>
+          <td class="num">27.3</td>
+          <td class="num">23.2</td>
+          <td class="num">156</td>
+          <td class="num">7.3%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Сидорова Светлана Сергеевна</strong></td>
+          <td>QA</td>
+          <td class="num">40</td>
+          <td class="num">31</td>
+          <td class="num">3</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">90.3%</span>
+            
+          </td>
+          <td class="num">27.8</td>
+          <td class="num">22.0</td>
+          <td class="num">109</td>
+          <td class="num">7.3%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Павлов Павел Павлович</strong></td>
+          <td>PM</td>
+          <td class="num">29</td>
+          <td class="num">25</td>
+          <td class="num">5</td>
+          <td class="num">
+            
+            <span class="pill pill-red">80.0%</span>
+            
+          </td>
+          <td class="num">27.9</td>
+          <td class="num">25.2</td>
+          <td class="num">94</td>
+          <td class="num">5.3%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Морозова Мария Михайловна</strong></td>
+          <td>Analyst</td>
+          <td class="num">27</td>
+          <td class="num">24</td>
+          <td class="num">3</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">87.5%</span>
+            
+          </td>
+          <td class="num">25.1</td>
+          <td class="num">23.4</td>
+          <td class="num">85</td>
+          <td class="num">4.9%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Егоров Егор Егорович</strong></td>
+          <td>Frontend</td>
+          <td class="num">26</td>
+          <td class="num">19</td>
+          <td class="num">1</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">94.7%</span>
+            
+          </td>
+          <td class="num">28.4</td>
+          <td class="num">25.3</td>
+          <td class="num">63</td>
+          <td class="num">4.7%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Васильева Вера Викторовна</strong></td>
+          <td>QA</td>
+          <td class="num">25</td>
+          <td class="num">23</td>
+          <td class="num">0</td>
+          <td class="num">
+            
+            <span class="pill pill-green">100.0%</span>
+            
+          </td>
+          <td class="num">28.3</td>
+          <td class="num">21.9</td>
+          <td class="num">83</td>
+          <td class="num">4.5%</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Смирнова Ольга Олеговна</strong></td>
+          <td>Analyst</td>
+          <td class="num">22</td>
+          <td class="num">19</td>
+          <td class="num">2</td>
+          <td class="num">
+            
+            <span class="pill pill-amber">89.5%</span>
+            
+          </td>
+          <td class="num">26.0</td>
+          <td class="num">21.0</td>
+          <td class="num">70</td>
+          <td class="num">4.0%</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="section-title">Топ-10 нарушений SLA</section>
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Ключ</th><th>Исполнитель</th><th>Приоритет</th>
+          <th>Дедлайн</th><th>Закрыто</th><th class="num">Просрочка</th><th>Заголовок</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>PROJ-1182</strong></td>
+          <td>Петров Пётр Петрович</td>
+          <td><span class="pill pill-gray">medium</span></td>
+          <td class="nowrap">24.11.2026 00:00</td>
+          <td class="nowrap">26.11.2026 02:39</td>
+          <td class="num"><span class="pill pill-red">50.6 ч</span></td>
+          <td>Доработка ролей доступа</td>
+        </tr>
+        
+        <tr>
+          <td><strong>OPS-1404</strong></td>
+          <td>Сидорова Светлана Сергеевна</td>
+          <td><span class="pill pill-amber">high</span></td>
+          <td class="nowrap">21.10.2026 07:04</td>
+          <td class="nowrap">23.10.2026 02:42</td>
+          <td class="num"><span class="pill pill-red">43.6 ч</span></td>
+          <td>Подзадача: экспорта данных</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PROJ-2083</strong></td>
+          <td>Фёдоров Фёдор Фёдорович</td>
+          <td><span class="pill pill-gray">medium</span></td>
+          <td class="nowrap">20.11.2026 02:20</td>
+          <td class="nowrap">21.11.2026 21:18</td>
+          <td class="num"><span class="pill pill-red">43.0 ч</span></td>
+          <td>Подзадача: мобильной вёрстки</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PROJ-1756</strong></td>
+          <td>Смирнова Ольга Олеговна</td>
+          <td><span class="pill pill-amber">high</span></td>
+          <td class="nowrap">26.11.2026 07:19</td>
+          <td class="nowrap">28.11.2026 01:11</td>
+          <td class="num"><span class="pill pill-red">41.9 ч</span></td>
+          <td>Исправить ошибку ролей доступа</td>
+        </tr>
+        
+        <tr>
+          <td><strong>OPS-1558</strong></td>
+          <td>Фёдоров Фёдор Фёдорович</td>
+          <td><span class="pill pill-amber">high</span></td>
+          <td class="nowrap">05.11.2026 22:53</td>
+          <td class="nowrap">07.11.2026 05:01</td>
+          <td class="num"><span class="pill pill-red">30.1 ч</span></td>
+          <td>Тестирование платёжного модуля</td>
+        </tr>
+        
+        <tr>
+          <td><strong>OPS-1093</strong></td>
+          <td>Иванов Иван Иванович</td>
+          <td><span class="pill pill-gray">low</span></td>
+          <td class="nowrap">06.11.2026 11:29</td>
+          <td class="nowrap">07.11.2026 15:42</td>
+          <td class="num"><span class="pill pill-red">28.2 ч</span></td>
+          <td>Настроить мобильной вёрстки</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PROJ-1241</strong></td>
+          <td>Павлов Павел Павлович</td>
+          <td><span class="pill pill-red">critical</span></td>
+          <td class="nowrap">06.11.2026 23:20</td>
+          <td class="nowrap">08.11.2026 00:49</td>
+          <td class="num"><span class="pill pill-red">25.5 ч</span></td>
+          <td>Тестирование уведомлений</td>
+        </tr>
+        
+        <tr>
+          <td><strong>OPS-1396</strong></td>
+          <td>Фёдоров Фёдор Фёдорович</td>
+          <td><span class="pill pill-amber">high</span></td>
+          <td class="nowrap">05.10.2026 17:30</td>
+          <td class="nowrap">06.10.2026 18:43</td>
+          <td class="num"><span class="pill pill-red">25.2 ч</span></td>
+          <td>Подзадача: уведомлений</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PROJ-1192</strong></td>
+          <td>Без исполнителя</td>
+          <td><span class="pill pill-amber">high</span></td>
+          <td class="nowrap">10.11.2026 00:00</td>
+          <td class="nowrap">10.11.2026 22:13</td>
+          <td class="num"><span class="pill pill-red">22.2 ч</span></td>
+          <td>Падение при ролей доступа</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PROJ-1087</strong></td>
+          <td>Фёдоров Фёдор Фёдорович</td>
+          <td><span class="pill pill-gray">medium</span></td>
+          <td class="nowrap">25.11.2026 17:38</td>
+          <td class="nowrap">26.11.2026 10:02</td>
+          <td class="num"><span class="pill pill-red">16.4 ч</span></td>
+          <td>Тестирование отчётности</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="quality">
+  <span>Просрочено в работе: 88</span>
+  <span>Отброшено дубликатов: 18</span>
+  <span>Некорректный таймлайн: 8</span>
+  <span>Без исполнителя: 16</span>
+  <span>Восстановлено дат закрытия: 26</span>
+  <span>Исключено статусов: 0</span>
+</section>
+
+<script>window.REPORT = {"breaches": [{"assignee": "\u041f\u0435\u0442\u0440\u043e\u0432 \u041f\u0451\u0442\u0440 \u041f\u0435\u0442\u0440\u043e\u0432\u0438\u0447", "breach_hours": 50.6, "deadline": "24.11.2026 00:00", "key": "PROJ-1182", "priority": "medium", "resolved": "26.11.2026 02:39", "title": "\u0414\u043e\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u0440\u043e\u043b\u0435\u0439 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"}, {"assignee": "\u0421\u0438\u0434\u043e\u0440\u043e\u0432\u0430 \u0421\u0432\u0435\u0442\u043b\u0430\u043d\u0430 \u0421\u0435\u0440\u0433\u0435\u0435\u0432\u043d\u0430", "breach_hours": 43.6, "deadline": "21.10.2026 07:04", "key": "OPS-1404", "priority": "high", "resolved": "23.10.2026 02:42", "title": "\u041f\u043e\u0434\u0437\u0430\u0434\u0430\u0447\u0430: \u044d\u043a\u0441\u043f\u043e\u0440\u0442\u0430 \u0434\u0430\u043d\u043d\u044b\u0445"}, {"assignee": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424\u0451\u0434\u043e\u0440 \u0424\u0451\u0434\u043e\u0440\u043e\u0432\u0438\u0447", "breach_hours": 43.0, "deadline": "20.11.2026 02:20", "key": "PROJ-2083", "priority": "medium", "resolved": "21.11.2026 21:18", "title": "\u041f\u043e\u0434\u0437\u0430\u0434\u0430\u0447\u0430: \u043c\u043e\u0431\u0438\u043b\u044c\u043d\u043e\u0439 \u0432\u0451\u0440\u0441\u0442\u043a\u0438"}, {"assignee": "\u0421\u043c\u0438\u0440\u043d\u043e\u0432\u0430 \u041e\u043b\u044c\u0433\u0430 \u041e\u043b\u0435\u0433\u043e\u0432\u043d\u0430", "breach_hours": 41.9, "deadline": "26.11.2026 07:19", "key": "PROJ-1756", "priority": "high", "resolved": "28.11.2026 01:11", "title": "\u0418\u0441\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043e\u0448\u0438\u0431\u043a\u0443 \u0440\u043e\u043b\u0435\u0439 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"}, {"assignee": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424\u0451\u0434\u043e\u0440 \u0424\u0451\u0434\u043e\u0440\u043e\u0432\u0438\u0447", "breach_hours": 30.1, "deadline": "05.11.2026 22:53", "key": "OPS-1558", "priority": "high", "resolved": "07.11.2026 05:01", "title": "\u0422\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043b\u0430\u0442\u0451\u0436\u043d\u043e\u0433\u043e \u043c\u043e\u0434\u0443\u043b\u044f"}, {"assignee": "\u0418\u0432\u0430\u043d\u043e\u0432 \u0418\u0432\u0430\u043d \u0418\u0432\u0430\u043d\u043e\u0432\u0438\u0447", "breach_hours": 28.2, "deadline": "06.11.2026 11:29", "key": "OPS-1093", "priority": "low", "resolved": "07.11.2026 15:42", "title": "\u041d\u0430\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u043c\u043e\u0431\u0438\u043b\u044c\u043d\u043e\u0439 \u0432\u0451\u0440\u0441\u0442\u043a\u0438"}, {"assignee": "\u041f\u0430\u0432\u043b\u043e\u0432 \u041f\u0430\u0432\u0435\u043b \u041f\u0430\u0432\u043b\u043e\u0432\u0438\u0447", "breach_hours": 25.5, "deadline": "06.11.2026 23:20", "key": "PROJ-1241", "priority": "critical", "resolved": "08.11.2026 00:49", "title": "\u0422\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439"}, {"assignee": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424\u0451\u0434\u043e\u0440 \u0424\u0451\u0434\u043e\u0440\u043e\u0432\u0438\u0447", "breach_hours": 25.2, "deadline": "05.10.2026 17:30", "key": "OPS-1396", "priority": "high", "resolved": "06.10.2026 18:43", "title": "\u041f\u043e\u0434\u0437\u0430\u0434\u0430\u0447\u0430: \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439"}, {"assignee": "\u0411\u0435\u0437 \u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044f", "breach_hours": 22.2, "deadline": "10.11.2026 00:00", "key": "PROJ-1192", "priority": "high", "resolved": "10.11.2026 22:13", "title": "\u041f\u0430\u0434\u0435\u043d\u0438\u0435 \u043f\u0440\u0438 \u0440\u043e\u043b\u0435\u0439 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"}, {"assignee": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424\u0451\u0434\u043e\u0440 \u0424\u0451\u0434\u043e\u0440\u043e\u0432\u0438\u0447", "breach_hours": 16.4, "deadline": "25.11.2026 17:38", "key": "PROJ-1087", "priority": "medium", "resolved": "26.11.2026 10:02", "title": "\u0422\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043e\u0442\u0447\u0451\u0442\u043d\u043e\u0441\u0442\u0438"}], "charts": {"load": [{"in_time": 71, "name": "\u041a\u043e\u0437\u043b\u043e\u0432 \u041a. \u041a.", "overdue": 7}, {"in_time": 66, "name": "\u0418\u0432\u0430\u043d\u043e\u0432 \u0418. \u0418.", "overdue": 3}, {"in_time": 51, "name": "\u041f\u0435\u0442\u0440\u043e\u0432 \u041f. \u041f.", "overdue": 6}, {"in_time": 39, "name": "\u0412\u043e\u043b\u043a\u043e\u0432 \u0412. \u0412.", "overdue": 3}, {"in_time": 36, "name": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424. \u0424.", "overdue": 5}, {"in_time": 35, "name": "\u041d\u043e\u0432\u0438\u043a\u043e\u0432\u0430 \u041d. \u041d.", "overdue": 0}, {"in_time": 28, "name": "\u0421\u0438\u0434\u043e\u0440\u043e\u0432\u0430 \u0421. \u0421.", "overdue": 3}, {"in_time": 20, "name": "\u041f\u0430\u0432\u043b\u043e\u0432 \u041f. \u041f.", "overdue": 5}], "sla_priority": [{"label": "critical", "percent": 70.6}, {"label": "high", "percent": 79.6}, {"label": "medium", "percent": 96.8}, {"label": "low", "percent": 98.6}], "sla_trend": [{"in_sla": 36, "label": "28.09", "percent": 97.3, "total": 37}, {"in_sla": 49, "label": "05.10", "percent": 92.5, "total": 53}, {"in_sla": 53, "label": "12.10", "percent": 93.0, "total": 57}, {"in_sla": 55, "label": "19.10", "percent": 91.7, "total": 60}, {"in_sla": 65, "label": "26.10", "percent": 95.6, "total": 68}, {"in_sla": 50, "label": "02.11", "percent": 86.2, "total": 58}, {"in_sla": 48, "label": "09.11", "percent": 94.1, "total": 51}, {"in_sla": 57, "label": "16.11", "percent": 89.1, "total": 64}, {"in_sla": 17, "label": "23.11", "percent": 81.0, "total": 21}, {"in_sla": 0, "label": "30.11", "percent": null, "total": 0}], "status_dist": [{"count": 471, "label": "\u0417\u0430\u043a\u0440\u044b\u0442\u043e"}, {"count": 40, "label": "\u0412 \u0440\u0430\u0431\u043e\u0442\u0435"}, {"count": 23, "label": "\u041d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0435"}, {"count": 18, "label": "\u041e\u0442\u043a\u0440\u044b\u0442\u044b\u0435"}, {"count": 7, "label": "\u041f\u0435\u0440\u0435\u043e\u0442\u043a\u0440\u044b\u0442\u044b\u0435"}]}, "employees": [{"assigned": 85, "avg_cycle_time_hours": 31.9, "employee": "\u041a\u043e\u0437\u043b\u043e\u0432 \u041a\u0438\u0440\u0438\u043b\u043b \u041a\u0443\u0437\u044c\u043c\u0438\u0447", "load": 15.4, "median_cycle_time_hours": 28.2, "overdue_count": 7, "points_per_week": 30.8, "reliable_sample": true, "reopen_rate": 4.7, "resolved": 78, "role": "Backend", "sla_success_rate": 91.0, "story_points_done": 273, "user_id": 4}, {"assigned": 84, "avg_cycle_time_hours": 33.4, "employee": "\u0418\u0432\u0430\u043d\u043e\u0432 \u0418\u0432\u0430\u043d \u0418\u0432\u0430\u043d\u043e\u0432\u0438\u0447", "load": 15.2, "median_cycle_time_hours": 25.8, "overdue_count": 3, "points_per_week": 27.7, "reliable_sample": true, "reopen_rate": 2.4, "resolved": 69, "role": "Backend", "sla_success_rate": 95.7, "story_points_done": 245, "user_id": 1}, {"assigned": 70, "avg_cycle_time_hours": 31.9, "employee": "\u041f\u0435\u0442\u0440\u043e\u0432 \u041f\u0451\u0442\u0440 \u041f\u0435\u0442\u0440\u043e\u0432\u0438\u0447", "load": 12.7, "median_cycle_time_hours": 24.9, "overdue_count": 6, "points_per_week": 19.8, "reliable_sample": true, "reopen_rate": 10.0, "resolved": 57, "role": "Frontend", "sla_success_rate": 89.5, "story_points_done": 175, "user_id": 2}, {"assigned": 53, "avg_cycle_time_hours": 35.1, "employee": "\u0412\u043e\u043b\u043a\u043e\u0432 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447", "load": 9.6, "median_cycle_time_hours": 27.1, "overdue_count": 3, "points_per_week": 18.0, "reliable_sample": true, "reopen_rate": 5.7, "resolved": 42, "role": "PM", "sla_success_rate": 92.9, "story_points_done": 159, "user_id": 6}, {"assigned": 50, "avg_cycle_time_hours": 30.9, "employee": "\u0424\u0451\u0434\u043e\u0440\u043e\u0432 \u0424\u0451\u0434\u043e\u0440 \u0424\u0451\u0434\u043e\u0440\u043e\u0432\u0438\u0447", "load": 9.1, "median_cycle_time_hours": 24.6, "overdue_count": 5, "points_per_week": 17.2, "reliable_sample": true, "reopen_rate": 8.0, "resolved": 41, "role": "Backend", "sla_success_rate": 87.8, "story_points_done": 152, "user_id": 8}, {"assigned": 40, "avg_cycle_time_hours": 27.3, "employee": "\u041d\u043e\u0432\u0438\u043a\u043e\u0432\u0430 \u041d\u0430\u0442\u0430\u043b\u044c\u044f \u041d\u0438\u043a\u043e\u043b\u0430\u0435\u0432\u043d\u0430", "load": 7.3, "median_cycle_time_hours": 23.2, "overdue_count": 0, "points_per_week": 17.6, "reliable_sample": true, "reopen_rate": 10.0, "resolved": 35, "role": "Frontend", "sla_success_rate": 100.0, "story_points_done": 156, "user_id": 7}, {"assigned": 40, "avg_cycle_time_hours": 27.8, "employee": "\u0421\u0438\u0434\u043e\u0440\u043e\u0432\u0430 \u0421\u0432\u0435\u0442\u043b\u0430\u043d\u0430 \u0421\u0435\u0440\u0433\u0435\u0435\u0432\u043d\u0430", "load": 7.3, "median_cycle_time_hours": 22.0, "overdue_count": 3, "points_per_week": 12.3, "reliable_sample": true, "reopen_rate": 5.0, "resolved": 31, "role": "QA", "sla_success_rate": 90.3, "story_points_done": 109, "user_id": 3}, {"assigned": 29, "avg_cycle_time_hours": 27.9, "employee": "\u041f\u0430\u0432\u043b\u043e\u0432 \u041f\u0430\u0432\u0435\u043b \u041f\u0430\u0432\u043b\u043e\u0432\u0438\u0447", "load": 5.3, "median_cycle_time_hours": 25.2, "overdue_count": 5, "points_per_week": 10.6, "reliable_sample": true, "reopen_rate": 0.0, "resolved": 25, "role": "PM", "sla_success_rate": 80.0, "story_points_done": 94, "user_id": 10}, {"assigned": 27, "avg_cycle_time_hours": 25.1, "employee": "\u041c\u043e\u0440\u043e\u0437\u043e\u0432\u0430 \u041c\u0430\u0440\u0438\u044f \u041c\u0438\u0445\u0430\u0439\u043b\u043e\u0432\u043d\u0430", "load": 4.9, "median_cycle_time_hours": 23.4, "overdue_count": 3, "points_per_week": 9.6, "reliable_sample": true, "reopen_rate": 3.7, "resolved": 24, "role": "Analyst", "sla_success_rate": 87.5, "story_points_done": 85, "user_id": 5}, {"assigned": 26, "avg_cycle_time_hours": 28.4, "employee": "\u0415\u0433\u043e\u0440\u043e\u0432 \u0415\u0433\u043e\u0440 \u0415\u0433\u043e\u0440\u043e\u0432\u0438\u0447", "load": 4.7, "median_cycle_time_hours": 25.3, "overdue_count": 1, "points_per_week": 7.1, "reliable_sample": true, "reopen_rate": 0.0, "resolved": 19, "role": "Frontend", "sla_success_rate": 94.7, "story_points_done": 63, "user_id": 12}, {"assigned": 25, "avg_cycle_time_hours": 28.3, "employee": "\u0412\u0430\u0441\u0438\u043b\u044c\u0435\u0432\u0430 \u0412\u0435\u0440\u0430 \u0412\u0438\u043a\u0442\u043e\u0440\u043e\u0432\u043d\u0430", "load": 4.5, "median_cycle_time_hours": 21.9, "overdue_count": 0, "points_per_week": 9.4, "reliable_sample": true, "reopen_rate": 8.0, "resolved": 23, "role": "QA", "sla_success_rate": 100.0, "story_points_done": 83, "user_id": 9}, {"assigned": 22, "avg_cycle_time_hours": 26.0, "employee": "\u0421\u043c\u0438\u0440\u043d\u043e\u0432\u0430 \u041e\u043b\u044c\u0433\u0430 \u041e\u043b\u0435\u0433\u043e\u0432\u043d\u0430", "load": 4.0, "median_cycle_time_hours": 21.0, "overdue_count": 2, "points_per_week": 7.9, "reliable_sample": true, "reopen_rate": 9.1, "resolved": 19, "role": "Analyst", "sla_success_rate": 89.5, "story_points_done": 70, "user_id": 11}], "kpi": {"avg_cycle_hours": 30.7, "breach_count": 39, "employees": 12, "open_overdue": 88, "resolved": 469, "resolved_percent": 83.9, "sla_percent": 91.7, "total": 559}, "leaders": {"best": {"assigned": 25, "avg_cycle_time_hours": 28.3, "employee": "\u0412\u0430\u0441\u0438\u043b\u044c\u0435\u0432\u0430 \u0412\u0435\u0440\u0430 \u0412\u0438\u043a\u0442\u043e\u0440\u043e\u0432\u043d\u0430", "load": 4.5, "median_cycle_time_hours": 21.9, "overdue_count": 0, "points_per_week": 9.4, "reliable_sample": true, "reopen_rate": 8.0, "resolved": 23, "role": "QA", "sla_success_rate": 100.0, "story_points_done": 83, "user_id": 9}, "worst": {"assigned": 29, "avg_cycle_time_hours": 27.9, "employee": "\u041f\u0430\u0432\u043b\u043e\u0432 \u041f\u0430\u0432\u0435\u043b \u041f\u0430\u0432\u043b\u043e\u0432\u0438\u0447", "load": 5.3, "median_cycle_time_hours": 25.2, "overdue_count": 5, "points_per_week": 10.6, "reliable_sample": true, "reopen_rate": 0.0, "resolved": 25, "role": "PM", "sla_success_rate": 80.0, "story_points_done": 94, "user_id": 10}}, "meta": {"app_name": "\u0422\u0440\u0435\u043a\u0435\u0440-\u0430\u043d\u0430\u043b\u0438\u0442\u0438\u043a", "generated_at": "06.12.2026 12:00", "organization": "\u042d\u041b\u0415\u041a\u0422\u0420\u041e\u0422\u0420\u0410\u041d\u0421", "period_label": "01.10.2026 \u2013 01.12.2026", "projects": ["OPS", "PROJ"], "seed": 42, "tagline": "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0430 \u0437\u0430\u0434\u0430\u0447 \u00b7 SLA \u00b7 \u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c", "version": "1.1.0"}, "quality": {"dropped_duplicates": 18, "excluded_statuses": 0, "invalid_timeline": 8, "no_assignee": 16, "resolved_estimated": 26, "total_raw": 1218}, "sla_summary": [{"avg_breach_min": 775.5, "breach": 39, "dimension_type": "overall", "dimension_value": "\u0412\u0441\u0435 \u0437\u0430\u0434\u0430\u0447\u0438", "in_sla": 430, "sla_percent": 91.7, "total": 469}, {"avg_breach_min": 386.1, "breach": 10, "dimension_type": "priority", "dimension_value": "critical", "in_sla": 24, "sla_percent": 70.6, "total": 34}, {"avg_breach_min": 784.8, "breach": 21, "dimension_type": "priority", "dimension_value": "high", "in_sla": 82, "sla_percent": 79.6, "total": 103}, {"avg_breach_min": 1258.3, "breach": 2, "dimension_type": "priority", "dimension_value": "low", "in_sla": 143, "sla_percent": 98.6, "total": 145}, {"avg_breach_min": 1231.0, "breach": 6, "dimension_type": "priority", "dimension_value": "medium", "in_sla": 181, "sla_percent": 96.8, "total": 187}, {"avg_breach_min": 796.9, "breach": 12, "dimension_type": "project", "dimension_value": "OPS", "in_sla": 112, "sla_percent": 90.3, "total": 124}, {"avg_breach_min": 766.0, "breach": 27, "dimension_type": "project", "dimension_value": "PROJ", "in_sla": 318, "sla_percent": 92.2, "total": 345}, {"avg_breach_min": 11.0, "breach": 1, "dimension_type": "week", "dimension_value": "2026-09-28", "in_sla": 36, "sla_percent": 97.3, "total": 37}, {"avg_breach_min": 747.1, "breach": 4, "dimension_type": "week", "dimension_value": "2026-10-05", "in_sla": 49, "sla_percent": 92.5, "total": 53}, {"avg_breach_min": 323.5, "breach": 4, "dimension_type": "week", "dimension_value": "2026-10-12", "in_sla": 53, "sla_percent": 93.0, "total": 57}, {"avg_breach_min": 840.3, "breach": 5, "dimension_type": "week", "dimension_value": "2026-10-19", "in_sla": 55, "sla_percent": 91.7, "total": 60}, {"avg_breach_min": 838.6, "breach": 3, "dimension_type": "week", "dimension_value": "2026-10-26", "in_sla": 65, "sla_percent": 95.6, "total": 68}, {"avg_breach_min": 711.0, "breach": 8, "dimension_type": "week", "dimension_value": "2026-11-02", "in_sla": 50, "sla_percent": 86.2, "total": 58}, {"avg_breach_min": 747.3, "breach": 3, "dimension_type": "week", "dimension_value": "2026-11-09", "in_sla": 48, "sla_percent": 94.1, "total": 51}, {"avg_breach_min": 1040.5, "breach": 7, "dimension_type": "week", "dimension_value": "2026-11-16", "in_sla": 57, "sla_percent": 89.1, "total": 64}, {"avg_breach_min": 1005.1, "breach": 4, "dimension_type": "week", "dimension_value": "2026-11-23", "in_sla": 17, "sla_percent": 81.0, "total": 21}]};</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>ЭЛЕКТРОТРАНС · Трекер-аналитик v1.1.0</span>
+    <span>Демо-данные сгенерированы мок-API · offline-графики Chart.js</span>
+  </footer>
+
+  
+
+<script>/* Трекер-аналитик: графики Chart.js и сортировка таблиц (ТЗ п. 6.2) */
+(function () {
+  "use strict";
+
+  const R = window.REPORT;
+  if (!R) return;
+
+  const GREEN = "#16a34a", AMBER = "#d97706", RED = "#dc2626",
+        BLUE = "#2563eb", GRAY = "#94a3b8", BRANDBG = "rgba(0,166,81,.10)";
+
+  function initCharts() {
+    if (typeof Chart === "undefined") return;
+    Chart.defaults.font.family = '"Segoe UI", Inter, system-ui, sans-serif';
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = "#6b7280";
+
+    // 1. SLA по неделям + порог 95%
+    const trend = R.charts.sla_trend || [];
+    const el1 = document.getElementById("chart-sla-trend");
+    if (el1) {
+      new Chart(el1, {
+        type: "line",
+        data: {
+          labels: trend.map(w => w.label),
+          datasets: [
+            {
+              label: "SLA %",
+              data: trend.map(w => w.percent),
+              borderColor: BLUE, backgroundColor: BRANDBG,
+              fill: true, tension: 0.35, pointRadius: 3, borderWidth: 2,
+            },
+            {
+              label: "цель 95%",
+              data: trend.map(() => 95),
+              borderColor: GREEN, borderDash: [6, 4], borderWidth: 1.5,
+              pointRadius: 0, fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { min: 50, max: 100, ticks: { callback: v => v + "%" }, grid: { color: "#eef1f5" } },
+            x: { grid: { display: false } },
+          },
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true } } },
+        },
+      });
+    }
+
+    // 2. SLA по приоритетам
+    const prio = R.charts.sla_priority || [];
+    const el2 = document.getElementById("chart-sla-priority");
+    if (el2) {
+      new Chart(el2, {
+        type: "bar",
+        data: {
+          labels: prio.map(p => p.label),
+          datasets: [{
+            label: "SLA %",
+            data: prio.map(p => p.percent),
+            backgroundColor: prio.map(p =>
+              p.percent >= 95 ? GREEN : p.percent >= 85 ? AMBER : RED),
+            borderRadius: 4, barThickness: 26,
+          }],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => v + "%" }, grid: { color: "#eef1f5" } },
+            y: { grid: { display: false } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    // 3. Статусы (кольцо)
+    const status = R.charts.status_dist || [];
+    const el3 = document.getElementById("chart-status");
+    if (el3) {
+      const palette = {
+        "Закрыто": GREEN, "В работе": BLUE, "На проверке": AMBER,
+        "Открытые": GRAY, "Переоткрытые": RED, "Отменено": "#cbd5e1",
+      };
+      new Chart(el3, {
+        type: "doughnut",
+        data: {
+          labels: status.map(s => s.label),
+          datasets: [{
+            data: status.map(s => s.count),
+            backgroundColor: status.map(s => palette[s.label] || GRAY),
+            borderWidth: 2, borderColor: "#fff",
+          }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: "62%",
+          plugins: {
+            legend: { position: "right", labels: { usePointStyle: true, padding: 12 } },
+          },
+        },
+      });
+    }
+
+    // 4. Нагрузка сотрудников (стек)
+    const load = R.charts.load || [];
+    const el4 = document.getElementById("chart-load");
+    if (el4) {
+      new Chart(el4, {
+        type: "bar",
+        data: {
+          labels: load.map(e => e.name),
+          datasets: [
+            { label: "В срок", data: load.map(e => e.in_time), backgroundColor: GREEN, borderRadius: 3 },
+            { label: "Просрочено", data: load.map(e => e.overdue), backgroundColor: RED, borderRadius: 3 },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { color: "#eef1f5" } },
+            y: { stacked: true, grid: { display: false } },
+          },
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true } } },
+        },
+      });
+    }
+  }
+
+  // Сортировка таблицы по клику на заголовок (ТЗ п. 6.2, п. 7)
+  function initSort(table) {
+    const headers = table.querySelectorAll("th[data-sort]");
+    headers.forEach((th, colIdx) => {
+      th.addEventListener("click", () => {
+        const type = th.dataset.sort;
+        const tbody = table.tBodies[0];
+        const rows = Array.from(tbody.rows);
+        const asc = th.dataset.dir !== "asc";
+        headers.forEach(h => delete h.dataset.dir);
+        th.dataset.dir = asc ? "asc" : "desc";
+
+        rows.sort((a, b) => {
+          const ca = a.cells[colIdx], cb = b.cells[colIdx];
+          let va, vb;
+          if (type === "num") {
+            va = parseFloat(ca.dataset.value ?? ca.textContent.replace(/[^\d.,-]/g, "").replace(",", ".")) || 0;
+            vb = parseFloat(cb.dataset.value ?? cb.textContent.replace(/[^\d.,-]/g, "").replace(",", ".")) || 0;
+          } else {
+            va = ca.textContent.trim().toLowerCase();
+            vb = cb.textContent.trim().toLowerCase();
+          }
+          const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+          return asc ? cmp : -cmp;
+        });
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  }
+
+  function boot() {
+    initCharts();
+    document.querySelectorAll("table.data-table th[data-sort]").forEach(initSort);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+
+</body>
+</html>
